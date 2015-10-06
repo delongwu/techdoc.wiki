@@ -66,8 +66,7 @@ public class Strip extends UDF {
 		result.set(StringUtils.strip(str.toString(), stripChars));
 		return result;
 	}
-}
-`
+}`
 
 这种简单UDF实现如下：
 （1）	继承类org.apache.hadoop.hive.ql.exec.UDF；
@@ -83,10 +82,8 @@ public class Strip extends UDF {
 
 注意Hive的Array对应的是Java的java.util.List，Hive中Map对应Java的java.util.Map。对于Java的原始类型和hadoop writable类型都是支持的，不过为了效率考虑，建议直接使用hadoop的writable类型（Text, IntWritable, LongWritable, DoubleWritable）。Hadoop io可以参看api：https://hadoop.apache.org/docs/r1.2.0/api/org/apache/hadoop/io/package-summary.html
 运行方法：
-`
-hive (default)> add jar /path2jar/example.jar;
+`hive (default)> add jar /path2jar/example.jar;
 hive (default)> create temporary function strip as 'com.tencent.safe.common.Strip;
-hive (default)> select strip(‘ space will be strip ’) from dual;
-`
+hive (default)> select strip(‘ space will be strip ’) from dual;`
 
 这样方法的缺点是内部使用类反射机制，并且不能很好的适应多个参数的变化。优点是编写起来确实很简单，基本人人都可以上手。我平时编写UDF，为了快速完成任务，也是用这种方法实现。
