@@ -85,6 +85,7 @@ http://www.slideshare.net/zshao/hive-serde-and-lazyserde
 
 注意Hive的Array对应的是Java的java.util.List，Hive中Map对应Java的java.util.Map。对于Java的原始类型和hadoop writable类型都是支持的，不过为了效率考虑，建议直接使用hadoop的writable类型（Text, IntWritable, LongWritable, DoubleWritable）。Hadoop io可以参看api：https://hadoop.apache.org/docs/r1.2.0/api/org/apache/hadoop/io/package-summary.html
 运行方法：
+
 	hive (default)> add jar /path2jar/example.jar;
 	hive (default)> create temporary function strip as 'com.tencent.safe.common.Strip;
 	hive (default)> select strip(‘ space will be strip ’) from dual;
