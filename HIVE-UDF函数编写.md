@@ -43,30 +43,33 @@ http://www.slideshare.net/zshao/hive-serde-and-lazyserde
 
 编写UDF函数是比较简单的，大多数情况下，我们只需要编写UDF函数就可以满足需求。可以直接参考： https://cwiki.apache.org/confluence/display/Hive/HivePlugins
 本例子来自Hadoop:The Definititive Guid 3rd Edition的例子。 strip实现的功能剔除字符串首尾空格或者剔除指定字符。实现方法是继承UDF类，编写不同的evaluate方法即可。
-`import org.apache.commons.lang.StringUtils;
-import org.apache.hadoop.hive.ql.exec.UDF;
-import org.apache.hadoop.io.Text;
+`
+	import org.apache.commons.lang.StringUtils;
+	import org.apache.hadoop.hive.ql.exec.UDF;
+	import org.apache.hadoop.io.Text;
 
-public class Strip extends UDF {
-	private Text result = new Text();
+	public class Strip extends UDF {
+		private Text result = new Text();
 
-	public Text evaluate(Text str) {
-		if (str == null) {
-			return null;
+		public Text evaluate(Text str) {
+			if (str == null) {
+				return null;
+			}
+
+			result.set(StringUtils.strip(str.toString()));
+			return result;
 		}
 
-		result.set(StringUtils.strip(str.toString()));
-		return result;
-	}
-
-	public Text evaluate(Text str, String stripChars) {
-		if (str == null) {
-			return null;
+		public Text evaluate(Text str, String stripChars) {
+			if (str == null) {
+				return null;
+			}
+			result.set(StringUtils.strip(str.toString(), stripChars));
+			return result;
 		}
-		result.set(StringUtils.strip(str.toString(), stripChars));
-		return result;
 	}
-}`
+`
+
 
 这种简单UDF实现如下：
 （1）	继承类org.apache.hadoop.hive.ql.exec.UDF；
